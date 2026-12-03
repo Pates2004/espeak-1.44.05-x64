@@ -23,3 +23,9 @@ EXPORTS
     espeak_Synth
     espeak_Synth_Mark
     espeak_Terminate
+    sonicCreateStream
+    sonicDestroyStream
+    sonicSetSpeed
+    sonicWriteShortToStream
+    sonicFlushStream
+    sonicReadShortFromStream

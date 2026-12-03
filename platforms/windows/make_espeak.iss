@@ -1,4 +1,4 @@
-; Inno Setup 6 installer for the native 64-bit Windows build of eSpeak 1.44.05
+; Inno Setup 6 installer for the native 64-bit Windows build of Mespeak 1.44.05
 
 #ifndef PackageDir
   #error Build with build-x64.ps1 to supply the centralized package directory.
@@ -8,10 +8,10 @@
 #endif
 
 [Setup]
-AppName=eSpeak
+AppName=Mespeak
 AppId={{6C3C2E57-862C-49B3-91F5-7A27FE8CC0D6}
 AppVersion=1.44.05
-AppVerName=eSpeak version 1.44.05 r40 (64-bit)
+AppVerName=Mespeak version 1.44.05 r41 (64-bit)
 AppCopyright=Licensed under GNU General Public License version 3.   (See file License.txt for details).
 WizardStyle=modern
 LicenseFile=..\..\License.txt
@@ -19,23 +19,24 @@ PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 
-DefaultDirName={autopf}\eSpeak
-DefaultGroupName=eSpeak
+DefaultDirName={autopf}\Mespeak
+DefaultGroupName=Mespeak
+UsePreviousGroup=no
 OutputDir={#InstallerDir}
-OutputBaseFilename=setup_espeak-1.44.05-x64-r40
+OutputBaseFilename=setup_mespeak-1.44.05-x64-r41
 Compression=lzma2/ultra64
 SolidCompression=yes
 ShowLanguageDialog=auto
 UninstallDisplayIcon={app}\TTSApp.exe
-VersionInfoVersion=1.44.5.40
-VersionInfoProductName=eSpeak
-VersionInfoDescription=eSpeak 1.44.05 r40 native 64-bit installer
+VersionInfoVersion=1.44.5.41
+VersionInfoProductName=Mespeak
+VersionInfoDescription=Mespeak 1.44.05 r41 native 64-bit installer
 
 [InstallDelete]
 Type: files; Name: "{app}\espeak.dll"
 Type: filesandordirs; Name: "{app}\espeak-data\voices\test"
 Type: files; Name: "{app}\Vario.exe"; Check: ShouldRemoveVario
-Type: files; Name: "{group}\Vario - eSpeak voice manager (64-bit).lnk"; Check: ShouldRemoveVario
+Type: files; Name: "{group}\Vario - Mespeak voice manager (64-bit).lnk"; Check: ShouldRemoveVario
 
 [Dirs]
 Name: "{app}\espeak-data\soundicons"
@@ -54,10 +55,10 @@ Source: "{#PackageDir}\License.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PackageDir}\licenses\*"; DestDir: "{app}\licenses"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\eSpeak SAPI test (64-bit)"; Filename: "{app}\TTSApp.exe"; WorkingDir: "{app}"
-Name: "{group}\Vario - eSpeak voice manager (64-bit)"; Filename: "{app}\Vario.exe"; WorkingDir: "{app}"; Check: ShouldInstallVario
-Name: "{group}\eSpeak documentation (64-bit)"; Filename: "{app}\docs\index.html"
-Name: "{group}\Uninstall eSpeak (64-bit)"; Filename: "{uninstallexe}"
+Name: "{group}\Mespeak SAPI test (64-bit)"; Filename: "{app}\TTSApp.exe"; WorkingDir: "{app}"
+Name: "{group}\Vario - Mespeak voice manager (64-bit)"; Filename: "{app}\Vario.exe"; WorkingDir: "{app}"; Check: ShouldInstallVario
+Name: "{group}\Mespeak documentation (64-bit)"; Filename: "{app}\docs\index.html"
+Name: "{group}\Uninstall Mespeak (64-bit)"; Filename: "{uninstallexe}"
 
 
 [Languages]
@@ -118,7 +119,7 @@ var
   VarioPage: TInputOptionWizardPage;
 
 const
-  sEspeak = 'eSpeak-';
+  sEspeak = 'Mespeak-';
   RegVoice1 = 'Software\Microsoft\Speech\Voices\Tokens\eSpeak';
   RegPhConv = 'Software\Microsoft\Speech\PhoneConverters\Tokens';
   RegUninstall = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{6C3C2E57-862C-49B3-91F5-7A27FE8CC0D6}_is1';
@@ -353,7 +354,7 @@ begin
   RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Gender', Gender));
   RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Age', 'Adult'));
   RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Language', Lcode));
-  RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Vendor', 'http://espeak.sf.net'));
+  RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Vendor', 'https://github.com/Pates2004'));
   SetPhoneConvertor(Lcode);
 end;
 

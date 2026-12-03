@@ -25,6 +25,9 @@
   <Import Project="espeak-core.props" />
   <ItemGroup>
     <ClCompile Include="$(ProjectDir)..\..\..\src\speak_lib.cpp" />
+    <ClCompile Include="$(ProjectDir)..\third_party\sonic\sonic.c">
+      <DisableSpecificWarnings>4244;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
     <ClCompile Include="$(ProjectDir)portaudio_winmm.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
