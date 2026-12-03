@@ -2,6 +2,17 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r42 / Wydanie r42
+
+Mespeak r42 can be installed alongside older eSpeak and Mespeak releases. SAPI
+shows independent names such as **Mespeak r42 - PL**. This release's Vario
+manages r42 voices. Reinstalling r42 updates its existing installation.
+
+Mespeak r42 można zainstalować obok starszych wydań eSpeak i Mespeak. Na liście
+SAPI głosy mają osobne nazwy, np. **Mespeak r42 - PL**. Vario z tego wydania
+zarządza głosami r42. Ponowna instalacja r42 aktualizuje istniejącą instalację
+tego wydania.
+
 ## Release r41 / Wydanie r41
 
 Mespeak is the new Windows display name. Installing over the previous release keeps the SAPI voice identifiers, modulation and Vario settings. Vario has a speed multiplier from ×1 to ×10, with ×3 as the default. ×1 uses the ordinary range.

@@ -28,7 +28,7 @@ try {
     $installedSapi = Join-Path $installDir 'espeak_sapi.dll'
     $installedVario = Join-Path $installDir 'Vario.exe'
     $installedDictionary = Join-Path $installDir 'espeak-data\pl_dict'
-    $varioShortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Mespeak\Vario - Mespeak voice manager (64-bit).lnk'
+    $varioShortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Mespeak r42\Vario - Mespeak voice manager r42 (64-bit).lnk'
     foreach ($path in $installedExe,$installedSapi,$installedVario,$installedDictionary,$varioShortcut,$uninstaller) {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
             throw "The installer did not create the required file: $path"
@@ -40,7 +40,7 @@ try {
         throw 'The installed command-line synthesizer failed.'
     }
 
-    $classKey = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{BE985C8D-BE32-4A22-AA93-55C16A6D1D91}\InprocServer32'
+    $classKey = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{70FEABF5-E241-4B87-BB39-BDA73243E77F}\InprocServer32'
     if (-not (Test-Path -LiteralPath $classKey)) {
         throw 'The installed SAPI COM class is not registered.'
     }
