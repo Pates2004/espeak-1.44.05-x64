@@ -28,7 +28,7 @@ try {
     $installedSapi = Join-Path $installDir 'espeak_sapi.dll'
     $installedVario = Join-Path $installDir 'Vario.exe'
     $installedDictionary = Join-Path $installDir 'espeak-data\pl_dict'
-    $varioShortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Mespeak r42\Vario - Mespeak voice manager r42 (64-bit).lnk'
+    $varioShortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Mespeak\Vario (64-bit).lnk'
     foreach ($path in $installedExe,$installedSapi,$installedVario,$installedDictionary,$varioShortcut,$uninstaller) {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
             throw "The installer did not create the required file: $path"

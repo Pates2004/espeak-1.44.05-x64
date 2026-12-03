@@ -10,8 +10,8 @@
 [Setup]
 AppName=Mespeak
 AppId={{B88CABD3-7CE0-4F27-ADF4-D9A1250D0733}
-AppVersion=1.44.05
-AppVerName=Mespeak version 1.44.05 r42 (64-bit)
+AppVersion=1.44.05-r43
+AppVerName=Mespeak version 1.44.05 r43 (64-bit)
 AppCopyright=Licensed under GNU General Public License version 3.   (See file License.txt for details).
 WizardStyle=modern
 LicenseFile=..\..\License.txt
@@ -20,22 +20,23 @@ SetupMutex=Global\MespeakSapiSetup
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 
-DefaultDirName={autopf}\Mespeak r42
-DefaultGroupName=Mespeak r42
+DefaultDirName={autopf}\Mespeak
+DefaultGroupName=Mespeak
 UsePreviousGroup=no
+UsePreviousAppDir=yes
 OutputDir={#InstallerDir}
-OutputBaseFilename=setup_mespeak-1.44.05-x64-r42
+OutputBaseFilename=setup_mespeak-1.44.05-x64-r43
 Compression=lzma2/ultra64
 SolidCompression=yes
 ShowLanguageDialog=auto
 UninstallDisplayIcon={app}\TTSApp.exe
-VersionInfoVersion=1.44.5.42
+VersionInfoVersion=1.44.5.43
 VersionInfoProductName=Mespeak
-VersionInfoDescription=Mespeak 1.44.05 r42 native 64-bit installer
+VersionInfoDescription=Mespeak 1.44.05 r43 native 64-bit installer
 
 [InstallDelete]
 Type: files; Name: "{app}\Vario.exe"; Check: ShouldRemoveVario
-Type: files; Name: "{group}\Vario - Mespeak voice manager r42 (64-bit).lnk"; Check: ShouldRemoveVario
+Type: files; Name: "{group}\Vario (64-bit).lnk"; Check: ShouldRemoveVario
 
 [Dirs]
 Name: "{app}\espeak-data\soundicons"
@@ -54,10 +55,10 @@ Source: "{#PackageDir}\License.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PackageDir}\licenses\*"; DestDir: "{app}\licenses"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\Mespeak SAPI test r42 (64-bit)"; Filename: "{app}\TTSApp.exe"; WorkingDir: "{app}"
-Name: "{group}\Vario - Mespeak voice manager r42 (64-bit)"; Filename: "{app}\Vario.exe"; WorkingDir: "{app}"; Check: ShouldInstallVario
-Name: "{group}\Mespeak documentation r42 (64-bit)"; Filename: "{app}\docs\index.html"
-Name: "{group}\Uninstall Mespeak r42 (64-bit)"; Filename: "{uninstallexe}"
+Name: "{group}\SAPI test (64-bit)"; Filename: "{app}\TTSApp.exe"; WorkingDir: "{app}"
+Name: "{group}\Vario (64-bit)"; Filename: "{app}\Vario.exe"; WorkingDir: "{app}"; Check: ShouldInstallVario
+Name: "{group}\Documentation (64-bit)"; Filename: "{app}\docs\index.html"
+Name: "{group}\Uninstall SAPI (64-bit)"; Filename: "{uninstallexe}"
 
 
 [Languages]
@@ -90,7 +91,7 @@ RegistrationFailed=The SAPI voice settings could not be updated.
 RegistrationRollbackFailed=The previous SAPI voice settings could not be fully restored. Run the installer again to repair the registration.
 TooManyRegistrationVoices=Select at most 200 SAPI voices.
 InstallationDirectoryInUse=Choose an empty directory outside any existing Mespeak or eSpeak installation.
-InstallationDirectoryChanged=Use the existing installation directory to reinstall Mespeak r42: %1
+InstallationDirectoryChanged=Use the existing installation directory to update Mespeak: %1
 
 pl.v1=Wybierz głosy, które mają zostać zainstalowane
 pl.v2=lub naciśnij Enter, aby przyjąć wartości domyślne
@@ -104,7 +105,7 @@ pl.RegistrationFailed=Nie można zaktualizować ustawień głosów SAPI.
 pl.RegistrationRollbackFailed=Nie udało się w pełni przywrócić poprzednich ustawień głosów SAPI. Uruchom instalator ponownie, aby naprawić rejestrację.
 pl.TooManyRegistrationVoices=Wybierz najwyżej 200 głosów SAPI.
 pl.InstallationDirectoryInUse=Wybierz pusty folder poza istniejącymi instalacjami Mespeak i eSpeak.
-pl.InstallationDirectoryChanged=Aby ponownie zainstalować Mespeak r42, użyj dotychczasowego folderu: %1
+pl.InstallationDirectoryChanged=Aby zaktualizować Mespeak, użyj dotychczasowego folderu: %1
 
 fr.v1=Sélectionnez les voix à installer
 fr.v2=ou appuyez sur Entrée pour accepter les valeurs par défaut.
@@ -120,9 +121,10 @@ var
   UIVoice: String;
   Page: TInputQueryWizardPage;
   VarioPage: TInputOptionWizardPage;
+  PreviousShortcutGroup: String;
 
 const
-  VoiceDisplayPrefix = 'Mespeak r42 - ';
+  VoiceDisplayPrefix = 'Mespeak ';
   RegPhConv = 'Software\Microsoft\Speech\PhoneConverters\Tokens';
   RegUninstall = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{B88CABD3-7CE0-4F27-ADF4-D9A1250D0733}_is1';
 
@@ -332,21 +334,20 @@ end;
 
 procedure SetupVoice(Voice, TokenName: String; Inflection: Cardinal);
 var
-  TokenPath, AttributesPath, VoiceUC, Lcode, Gender: String;
+  TokenPath, AttributesPath, Lcode, Gender: String;
 begin
   Lcode := LanguageFromVoice(Voice);
   Gender := VoiceGender(ExpandConstant('{app}\espeak-data\voices'), Voice);
   TokenPath := RegistrationVoicesPath + '\' + TokenName;
   AttributesPath := TokenPath + '\Attributes';
-  if Voice = 'default' then VoiceUC := 'default' else VoiceUC := Uppercase(Voice);
 
-  RequireRegistration(RegWriteStringValue(RegistrationRoot, TokenPath, '', VoiceDisplayPrefix + VoiceUC));
+  RequireRegistration(RegWriteStringValue(RegistrationRoot, TokenPath, '', VoiceDisplayPrefix + Voice));
   RequireRegistration(RegWriteStringValue(RegistrationRoot, TokenPath, 'CLSID',
     '{70FEABF5-E241-4B87-BB39-BDA73243E77F}'));
   RequireRegistration(RegWriteStringValue(RegistrationRoot, TokenPath, 'Path', ExpandConstant('{app}')));
   RequireRegistration(RegWriteStringValue(RegistrationRoot, TokenPath, 'VoiceName', Voice));
   RequireRegistration(RegWriteDWordValue(RegistrationRoot, TokenPath, 'Inflection', Inflection));
-  RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Name', VoiceDisplayPrefix + VoiceUC));
+  RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Name', VoiceDisplayPrefix + Voice));
   RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Gender', Gender));
   RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Age', 'Adult'));
   RequireRegistration(RegWriteStringValue(RegistrationRoot, AttributesPath, 'Language', Lcode));
@@ -408,6 +409,32 @@ begin
     end;
 end;
 
+procedure RememberPreviousShortcutGroup;
+var Name, Programs, Folder: String;
+begin
+  PreviousShortcutGroup := '';
+  if RegQueryStringValue(RegistrationRoot, RegUninstall, 'Inno Setup: Icon Group', Name) and
+     (Name <> '') then
+  begin
+    Programs := AddBackslash(ExpandConstant('{commonprograms}'));
+    Folder := ExpandFileName(Programs + Name);
+    if CompareText(Copy(Folder, 1, Length(Programs)), Programs) = 0 then
+      PreviousShortcutGroup := AddBackslash(Folder);
+  end;
+end;
+
+procedure RemovePreviousMespeakShortcuts;
+begin
+  if PreviousShortcutGroup = '' then Exit;
+  DeleteFile(PreviousShortcutGroup + 'Mespeak SAPI test r42 (64-bit).lnk');
+  DeleteFile(PreviousShortcutGroup + 'Vario - Mespeak voice manager r42 (64-bit).lnk');
+  DeleteFile(PreviousShortcutGroup + 'Mespeak documentation r42 (64-bit).lnk');
+  DeleteFile(PreviousShortcutGroup + 'Uninstall Mespeak r42 (64-bit).lnk');
+
+  if CompareText(PreviousShortcutGroup, ExpandConstant('{commonprograms}\Mespeak r42\')) = 0 then
+    RemoveDir(PreviousShortcutGroup);
+end;
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var Field: Integer;
 begin
@@ -418,6 +445,7 @@ begin
     ConfigureRegistration;
     Result := CheckInstallationDirectory(WizardDirValue);
     if Result <> '' then Exit;
+    RememberPreviousShortcutGroup;
     CaptureVoiceRegistration;
     for Field := 0 to 4 do PlanVoiceLine(Page.Values[Field]);
   except
@@ -428,7 +456,11 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then ApplyVoiceRegistration;
-  if CurStep = ssDone then RegistrationCommitted := True;
+  if CurStep = ssDone then
+  begin
+    RegistrationCommitted := True;
+    RemovePreviousMespeakShortcuts;
+  end;
 end;
 
 procedure DeinitializeSetup;
@@ -446,7 +478,7 @@ var
   Index, Field: Integer;
   lang: String;
   voice2: String;
-  uilang: String;
+  uilang, ExistingPath: String;
 begin
   ConfigureRegistration;
   // Create the language selection page
@@ -456,6 +488,9 @@ begin
     CustomMessage('VarioPageSubcaption'), False, False);
   VarioPage.Add(CustomMessage('InstallVario'));
   VarioPage.Values[0] := True;
+  if RegQueryStringValue(RegistrationRoot, RegUninstall, 'InstallLocation', ExistingPath) and
+     (ExistingPath <> '') then
+    VarioPage.Values[0] := FileExists(AddBackslash(ExistingPath) + 'Vario.exe');
 
   UILanguage := GetUILanguage;
   UIVoice := VoiceFromLanguage(UILanguage);
