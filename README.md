@@ -2,6 +2,12 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r48 / Wydanie r48
+
+Written ll is pronounced as two l sounds in “paullinia” and its forms.
+
+Zapis ll w „paullinia” i jego odmianie jest czytany jako dwa l.
+
 ## Release r47 / Wydanie r47
 
 Both Polish dictionaries pronounce the plant name “paulinia”, including
