@@ -2,6 +2,14 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r46 / Wydanie r46
+
+Both Polish dictionaries retain the nasal consonant in words such as
+“przeciętna” and “pamiętna”. SATA is spoken as a word.
+
+Oba polskie słowniki zachowują nosowe „n” w wyrazach takich jak
+„przeciętna” i „pamiętna”. SATA jest czytane jako słowo.
+
 ## Release r45 / Wydanie r45
 
 All three additional pauses in Vario range from 0 to 1000 ms in steps of
