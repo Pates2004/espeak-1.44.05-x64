@@ -2,6 +2,14 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r47 / Wydanie r47
+
+Both Polish dictionaries pronounce the plant name “paulinia”, including
+the spelling “paullinia” and its inflection, with one l.
+
+Oba polskie słowniki czytają nazwę rośliny „paulinia” z jednym l, także
+w zapisie „paullinia” i jego odmianie.
+
 ## Release r46 / Wydanie r46
 
 Both Polish dictionaries retain the nasal consonant in words such as
