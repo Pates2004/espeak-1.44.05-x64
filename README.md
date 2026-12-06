@@ -2,6 +2,14 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r49 / Wydanie r49
+
+In Paulin, Paulina, Paulinka and their inflections, a and u are
+separate vowels regardless of capitalization.
+
+W wyrazach Paulin, Paulina, Paulinka i ich odmianach a i u są osobnymi
+samogłoskami niezależnie od wielkości liter.
+
 ## Release r48 / Wydanie r48
 
 Written ll is pronounced as two l sounds in “paullinia” and its forms.
