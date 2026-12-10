@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $x64ProjectDir = Join-ProjectMaterialPath $projectRoot 'platforms\windows\x64'
 $releaseDir = Join-ProjectMaterialPath $projectRoot 'build\x64\Release'
-$stageDir = Join-ProjectMaterialPath $projectRoot 'build\package-r49'
+$stageDir = Join-ProjectMaterialPath $projectRoot 'build\package-r50'
 $installerDir = Join-ProjectMaterialPath $projectRoot 'installfiles'
 $varioPublishDir = Join-ProjectMaterialPath $projectRoot 'build\vario\win-x64'
 
@@ -122,8 +122,8 @@ Copy-Item -LiteralPath (Join-ProjectMaterialPath $projectRoot 'platforms\windows
 Copy-Item -LiteralPath (Join-ProjectMaterialPath $projectRoot 'License.txt') -Destination $resolvedStage
 
 if (-not $SkipInstaller) {
-    if (Test-Path -LiteralPath (Join-Path $installerDir 'setup_mespeak-1.44.05-x64-r49.exe')) {
-        throw 'Classify the existing r49 installer before replacing it.'
+    if (Test-Path -LiteralPath (Join-Path $installerDir 'setup_mespeak-1.44.05-x64-r50.exe')) {
+        throw 'Classify the existing r50 installer before replacing it.'
     }
     $isccCandidates = @(
         (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'),
@@ -145,5 +145,5 @@ if (-not $SkipInstaller) {
 Write-Host "Binaries: $releaseDir"
 Write-Host "Package:  $resolvedStage"
 if (-not $SkipInstaller) {
-    Write-Host "Installer: $(Join-Path $installerDir 'setup_mespeak-1.44.05-x64-r49.exe')"
+    Write-Host "Installer: $(Join-Path $installerDir 'setup_mespeak-1.44.05-x64-r50.exe')"
 }

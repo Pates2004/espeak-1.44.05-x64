@@ -2,6 +2,16 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r50 / Wydanie r50
+
+Both Polish dictionaries pronounce separate a and u vowels in words starting
+with Paulin regardless of their ending or capitalization. The optional
+dictionary spells additional technical abbreviations letter by letter.
+
+Oba polskie słowniki czytają osobne a i u w wyrazach rozpoczynających się
+od Paulin, niezależnie od końcówki i wielkości liter. Słownik alternatywny
+literuje dodatkowe skróty techniczne.
+
 ## Release r49 / Wydanie r49
 
 In Paulin, Paulina, Paulinka and their inflections, a and u are
