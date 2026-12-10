@@ -2,6 +2,14 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r51 / Wydanie r51
+
+The optional Polish dictionary spells SD capacity and card size
+abbreviations such as SDHC, microSDXC and miniSD letter by letter.
+
+Opcjonalny słownik polski literuje oznaczenia pojemności i rozmiarów
+kart SD, m.in. SDHC, microSDXC i miniSD.
+
 ## Release r50 / Wydanie r50
 
 Both Polish dictionaries pronounce separate a and u vowels in words starting

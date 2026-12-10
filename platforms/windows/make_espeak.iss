@@ -10,8 +10,8 @@
 [Setup]
 AppName=Mespeak
 AppId={{B88CABD3-7CE0-4F27-ADF4-D9A1250D0733}
-AppVersion=1.44.05-r50
-AppVerName=Mespeak version 1.44.05 r50 (64-bit)
+AppVersion=1.44.05-r51
+AppVerName=Mespeak version 1.44.05 r51 (64-bit)
 AppCopyright=Licensed under GNU General Public License version 3.   (See file License.txt for details).
 WizardStyle=modern
 LicenseFile=..\..\License.txt
@@ -25,14 +25,14 @@ DefaultGroupName=Mespeak
 UsePreviousGroup=no
 UsePreviousAppDir=yes
 OutputDir={#InstallerDir}
-OutputBaseFilename=setup_mespeak-1.44.05-x64-r50
+OutputBaseFilename=setup_mespeak-1.44.05-x64-r51
 Compression=lzma2/ultra64
 SolidCompression=yes
 ShowLanguageDialog=auto
 UninstallDisplayIcon={app}\TTSApp.exe
-VersionInfoVersion=1.44.5.50
+VersionInfoVersion=1.44.5.51
 VersionInfoProductName=Mespeak
-VersionInfoDescription=Mespeak 1.44.05 r50 native 64-bit installer
+VersionInfoDescription=Mespeak 1.44.05 r51 native 64-bit installer
 
 [InstallDelete]
 Type: files; Name: "{app}\Vario.exe"; Check: ShouldRemoveVario
