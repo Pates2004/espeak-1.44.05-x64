@@ -2,6 +2,15 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r52 / Wydanie r52
+
+In the optional Polish dictionary, microSD and miniSD use a spoken
+prefix followed by letter names for the SD designation.
+
+W opcjonalnym polskim słowniku microSD i miniSD mają wymowę
+„mikro es de” i „mini es de”. Pozostałe oznaczenia kart z tymi
+przedrostkami używają tej samej zasady.
+
 ## Release r51 / Wydanie r51
 
 The optional Polish dictionary spells SD capacity and card size
