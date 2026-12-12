@@ -2,6 +2,14 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r53 / Wydanie r53
+
+Both Polish dictionaries pronounce separate a and u in nauszny,
+nauszne, nausznik and related forms.
+
+Oba polskie słowniki rozdzielają a i u w wyrazach nauszny,
+nauszne, nausznik i ich odmianach.
+
 ## Release r52 / Wydanie r52
 
 In the optional Polish dictionary, microSD and miniSD use a spoken
