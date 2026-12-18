@@ -2,6 +2,14 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r55 / Wydanie r55
+
+Both Polish dictionaries pronounce separate a and u in words such
+as hydraulik, hydraulika and hydrauliczny.
+
+Oba polskie słowniki rozdzielają a i u w słowach takich jak
+hydraulik, hydraulika i hydrauliczny.
+
 ## Release r54 / Wydanie r54
 
 Both Polish dictionaries pronounce separate e and u in forms such
