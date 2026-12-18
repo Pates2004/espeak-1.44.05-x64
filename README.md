@@ -2,6 +2,14 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r56 / Wydanie r56
+
+Both Polish dictionaries pronounce separate vowels in
+words such as laurka, neutralny, naumyślnie and niezaufany.
+
+Oba polskie słowniki rozdzielają samogłoski w słowach takich jak
+laurka, neutralny, naumyślnie i niezaufany.
+
 ## Release r55 / Wydanie r55
 
 Both Polish dictionaries pronounce separate a and u in words such
