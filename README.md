@@ -2,6 +2,12 @@
 
 # Mespeak for Windows (64-bit SAPI 5)
 
+## Release r57 / Wydanie r57
+
+Both Polish dictionaries restore the earlier pronunciation of the neutral word family.
+
+Oba polskie słowniki przywracają wcześniejszą wymowę rodziny neutral.
+
 ## Release r56 / Wydanie r56
 
 Both Polish dictionaries pronounce separate vowels in
